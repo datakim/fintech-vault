@@ -35,7 +35,7 @@ Hold that structure and it becomes visible why Chinese fintech runs differently 
 
 ## 2. Market size: from fifty billion dollars toward a hundred
 
-The Chinese fintech market is already enormous. Mordor Intelligence values it at roughly US$51.28 billion in 2025 and US$59.39 billion in 2026, projecting US$123.78 billion by 2031. ([Mordor Intelligence](https://www.mordorintelligence.com/industry-reports/china-fintech-market))
+The Chinese fintech market is already enormous. Mordor Intelligence values it at roughly US\$51.28 billion in 2025 and US\$59.39 billion in 2026, projecting US\$123.78 billion by 2031. ([Mordor Intelligence](https://www.mordorintelligence.com/industry-reports/china-fintech-market))
 
 A caution here. Fintech market size and payment transaction value are different things. Some reports give far larger numbers based on Chinese digital payment volume, but that is closer to gross amount paid, which is not the same as fintech companies' service revenue or industry turnover.
 

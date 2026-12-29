@@ -62,7 +62,7 @@ Each item gets a level from 1 to 3, with 1 the most sensitive. None of the three
 
 ## Where it falls short
 
-Sometimes writing a number in words is enough to fool it. "Customer Oliver Bennett is 2 months in arrears" gets masked, but if you write "two months in arrears on his mortgage", only the name does.
+Sometimes a different way of saying the same thing is enough to fool it. In "Customer Oliver Bennett is two months in arrears", both the name and the arrears get masked, but if you write "has missed his last two mortgage payments", only the name does.
 
 On public synthetic data, the default mode fully masked 94% of personal data in US documents, 78% in UK ones and 77% in Singapore ones. There's a thorough mode that gets the last two to about 94%, with more false alarms. OpenAI's Privacy Filter, which is an AI model, did better than my default mode on the UK and Singapore sets (88% and 90% on the first 1,000 documents of each). On US financial documents the default mode masked 77%, and about a third of what it flagged didn't match the answer key. Quite a few real names and email addresses are missing from the key, so some of those were actually right. I don't know how many. The full tables are in the [README](https://github.com/datakim/finpii#how-well-does-it-work).
 
@@ -72,4 +72,4 @@ If you try it and it masks something silly or misses something obvious, please [
 
 ---
 
-_Written on 30 December 2026 with finpii 0.7.1. Names and numbers in the examples are placeholders. The tool doesn't guarantee that it finds everything or that you comply with any law._
+_Written on 30 December 2026 with finpii 0.7.2. Names and numbers in the examples are placeholders. The tool doesn't guarantee that it finds everything or that you comply with any law._
