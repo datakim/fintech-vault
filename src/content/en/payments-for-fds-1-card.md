@@ -28,7 +28,7 @@ You'd think it only takes you and the shop. There are four more companies in bet
 
 The two that get mixed up are the acquirer and the issuer. The issuer looks after the person paying and the acquirer looks after the shop being paid. The shop has no contract with Chase. It can take your card because its acquirer and Chase are both connected to Visa.
 
-The processor and the acquirer can also look alike, since both work for the shop. The processor builds the checkout and passes on the requests. The acquirer is a member of the card network, so it's the one that can claim the money. These are roles, though, and one company can play several. Adyen, for example, is both a processor and an acquirer.
+The processor and the acquirer can also look alike, since both work for the shop. The processor builds the checkout and passes on the requests. The acquirer is a member of the card network, so it's the one that can claim the money. These are roles, though, and one company can play several. Adyen, for example, is both a processor and an acquirer. American Express goes further. If you pay with a card it issued at a shop it signed up itself, it's the issuer, the network and the acquirer, so it [sees both ends of the payment](https://s26.q4cdn.com/747928648/files/doc_financials/2025/ar/American-Express-Annual-Report-2025.pdf).
 
 ## Approval first, money later
 

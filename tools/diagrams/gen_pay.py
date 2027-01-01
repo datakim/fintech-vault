@@ -262,18 +262,20 @@ ROUTE = dict(
     ko=dict(t="간편결제로 13만 원을 낼 때, 뒤에서 가는 길",
             rows=[("저장해 둔 카드", "peach", [("앱에서 비밀번호", "phone"), ("간편결제 회사", "db"), ("카드사 승인", "card"), ("쇼핑몰", "store")], "카드 결제와 같다. 카드사 승인번호가 나온다."),
                   ("충전해 둔 잔액", "green", [("앱에서 비밀번호", "phone"), ("간편결제 회사", "db"), ("쇼핑몰", "store")], "카드사 없이 잔액에서 빠진다. 모자라면 연결한 계좌에서 먼저 채운다."),
-                  ("휴대폰에 넣은 카드", "blue", [("지문이나 얼굴", "phone"), ("단말기에 대기", "net"), ("카드망", "db"), ("카드사 승인", "card")], "진짜 카드번호 대신 휴대폰 전용 번호와 일회용 암호가 간다.")],
-            f=["빨간 테두리는 그 결제를 마지막으로 막을 수 있는 곳이다.", "첫째와 둘째는 카카오페이, 네이버페이, 토스페이가, 셋째는 애플페이가 대표적이다. 서비스마다 세부 방식은 다르다."]),
-    en=dict(t="Three things that can happen when you pay by phone",
+                  ("휴대폰에 넣은 카드 (애플페이)", "blue", [("내 폰에서 본인 확인", "phone"), ("폰을 단말기에 댄다", "net"), ("카드망", "db"), ("카드사 승인", "card")], "진짜 카드번호 대신 휴대폰 전용 번호와 일회용 암호가 간다."),
+                  ("얼굴 (페이스페이)", "yellow", [("단말기에 얼굴 비추기", "user"), ("토스가 누군지 찾음", "db"), ("카드사 승인", "card"), ("가게", "store")], "휴대폰을 안 꺼내도 된다. 카드를 연결해 둔 경우다.")],
+            f=["빨간 테두리는 그 결제를 마지막으로 막을 수 있는 곳이다.", "1과 2는 카카오페이, 네이버페이, 토스페이가 대표적이다. 서비스마다 세부 방식은 다르다."]),
+    en=dict(t="Four ways to pay without taking out a card",
             rows=[("A saved card", "peach", [("Confirm in app", "phone"), ("Wallet company", "db"), ("Issuer approves", "card"), ("Shop gets the OK", "store")], "Still a card payment, with an approval from the issuer."),
                   ("A stored balance", "green", [("Confirm in app", "phone"), ("Wallet company", "db"), ("Shop gets the OK", "store")], "The balance goes down, no card company involved. It may top up from a bank first."),
-                  ("A card in the phone", "blue", [("Face or finger", "phone"), ("Tap the terminal", "net"), ("Card network", "db"), ("Issuer approves", "card")], "A number made for that phone goes instead of the card number, plus a one-time code.")],
-            f=["The red outline marks the last company that can stop the payment.", "1 and 2: PayPal, Venmo, and in Korea Kakao Pay, Naver Pay and Toss Pay. 3: Apple Pay. Details vary."]),
+                  ("A card in the phone (Apple Pay)", "blue", [("Confirm on your phone", "phone"), ("Hold it to the reader", "net"), ("Card network", "db"), ("Issuer approves", "card")], "The shop gets a phone-only number and a one-time code."),
+                  ("Your face (Toss FacePay)", "yellow", [("Look at the terminal", "user"), ("Toss finds who you are", "db"), ("Issuer approves", "card"), ("Shop gets the OK", "store")], "No phone needed. Shown with a linked card.")],
+            f=["The red outline marks the last company that can stop the payment.", "1 and 2: PayPal, Venmo, and in Korea Kakao Pay, Naver Pay and Toss Pay. Details vary."]),
 )
 
 
 def d_route(L):
-    r = R(96); b = []; W, H = 1180, 716
+    r = R(96); b = []; W, H = 1180, 900
     b.append(title(W / 2, 58, L["t"], 38))
     for i, (n, c, st, note) in enumerate(L["rows"]):
         y = 92 + i * 184
@@ -284,7 +286,7 @@ def d_route(L):
         x0 = 46
         for j, (s, icn) in enumerate(st):
             x = x0 + j * (w + g)
-            hot = j == (2, 1, 3)[i]
+            hot = j == (2, 1, 3, 2)[i]
             b.append(shape(r, x, y + 62, w, 88, c, RED if hot else INK, 3.4 if hot else 1.9, 12)); b.append(ic(icn, x + w / 2 - 14, y + 72, 28)); b.append(T(x + w / 2, y + 130, s, 20, INK, weight="bold"))
             if j < k - 1:
                 b.append(arrow(r, x + w + 5, y + 106, x + w + g - 6, y + 106, sw=2.2, head=9))

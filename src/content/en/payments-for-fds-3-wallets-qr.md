@@ -1,6 +1,6 @@
 ---
 title: "[FDS] Payments for Fraud Teams (3) Mobile Wallets and QR Codes"
-description: "Pay by phone and you might be using a saved card, a stored balance or a card built into the phone. Each takes a different route and gets attacked in a different place. With examples from the US, South Korea, Singapore and China."
+description: "Pay by phone and you might be using a saved card, a stored balance or a card built into the phone. In South Korea you can even pay with your face. Each takes a different route and gets attacked in a different place. With examples from the US, South Korea, Singapore and China."
 pubDatetime: 2026-12-31T23:02:00Z
 tags:
   - fds
@@ -14,7 +14,7 @@ Paying by phone looks the same every time. You glance at the screen, or type a s
 
 For the customer the difference hardly matters. For a fraud team, it decides who can still stop the payment and when. If you haven't read [part 1](/en/payments-for-fds-1-card/), it helps to know how an ordinary card payment travels first.
 
-![How a payment moves with a saved card, a stored balance and a card in the phone](/pay3-routes-en.svg)
+![How a payment moves with a saved card, a stored balance, a card in the phone and a face](/pay3-routes-en.svg)
 
 ## A saved card
 
@@ -51,6 +51,14 @@ Criminals go around the code. They **add someone else's card to their own phone*
 By step 5 it's hard to catch, so the issuer has to look closely at step 2. Apple [passes on details](https://support.apple.com/guide/security/adding-credit-or-debit-cards-to-apple-pay-secdc2567239/1/web/1) such as the phone number, the device and account activity, and the issuer decides whether to allow the card. Google describes [three outcomes](https://developers.google.com/pay/issuers/tsp-integration/tsp-config): add it, ask for more proof, or refuse. If the phone number doesn't match the one on file, or cards in several names are going into one phone, a text message isn't enough. Ask the customer to confirm in the bank's own app.
 
 The wording of the text matters more than you'd think. If you're in the middle of buying something, "Your code is 1234" looks like part of the purchase. "Someone is adding your card to Apple Pay on another phone" gives you a reason to stop. Google [tells issuers](https://developers.google.com/pay/issuers/guides/overview/best-practices) to say what the code is for, and I'd check that message before spending more time on the model.
+
+## Paying with your face
+
+In South Korea you can leave the phone in your pocket. With Toss FacePay you look at a camera on the shop's terminal and the payment goes through. You set it up in the Toss app by checking your ID, registering your face and [linking a card or bank account](https://toss.im/tossfeed/article/facepay-faq). Once the terminal recognises you, the money comes from whatever you linked. With a linked card, the rest works much like the saved card above.
+
+Apple Pay may check your face too, but it's doing a different job. Your own phone checks that you're its owner, and [your face data never leaves it](https://support.apple.com/en-us/102381). FacePay sends the picture to Toss, which works out [which registered person you are](https://zdnet.co.kr/view/?no=20260902101653). By September 2026 more than 7 million people had signed up. So besides fraud, Toss has to worry about taking you for someone else.
+
+Toss screens out fake faces made from photos or video. If someone else looks very like you, a twin for example, it asks for something more, such as the last digits of a phone number. It also [promises a full refund](https://toss.im/tossfeed/article/facepay-qna) if a fraudulent payment gets through. If I ran fraud for a service like this, I'd watch the moment a face is registered as closely as a card being added to Apple Pay. A large payment right after a face was added or changed deserves a second check.
 
 ## Who shows the QR code
 
@@ -91,6 +99,7 @@ Apple Pay is newer there. It arrived in 2023 with a single issuer, Hyundai Card,
 | Saved card | the issuer | the wallet account | new phone, then a first gift card purchase |
 | Stored balance | the wallet company | the account and its linked bank | login, top-up and payment within minutes |
 | Card in the phone | the issuer, above all when the card is added | the texted code | cards in several names on one phone |
+| Face | the issuer, if a card is linked | face registration, lookalikes | a large payment right after a face is added or changed |
 | QR shown by the shop | the wallet company for a balance, the bank for an account, the issuer for a card | the spot where the code is displayed | a busy shop's payments suddenly stopping |
 | QR shown by the customer | the same as above | the screen | amounts just under the password limit, distant terminals |
 
@@ -113,6 +122,9 @@ Part 4 goes back to the online sneaker shop. Its model says an order has a 10% c
 - [Adding cards to Apple Pay (Apple Platform Security)](https://support.apple.com/guide/security/adding-credit-or-debit-cards-to-apple-pay-secdc2567239/1/web/1)
 - [Issuer best practices (Google Pay)](https://developers.google.com/pay/issuers/guides/overview/best-practices)
 - [Joint release on phished cards in mobile wallets (Singapore Police, CSA and MAS, 17 February 2025)](https://www.mas.gov.sg/news/media-releases/2025/joint-news-release-by-spf-csa-and-mas)
+- [Toss FacePay Q&A (Toss, April 2025, in Korean)](https://toss.im/tossfeed/article/facepay-qna)
+- [Interview with the FacePay team (ZDNet Korea, 2 September 2026, in Korean)](https://zdnet.co.kr/view/?no=20260902101653)
+- [Face ID (Apple)](https://support.apple.com/en-us/102381)
 - [EMV QR Codes (EMVCo)](https://www.emvco.com/emv-technologies/qr-codes/)
 - [Manhattan parking meter case (NYC Department of Investigation, 30 September 2026)](https://www.nyc.gov/assets/doi/press-releases/2026/September/Enescu.DANY.09.30.2026.pdf)
 - [2025 Survey and Diary of Consumer Payment Choice (Atlanta Fed)](https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/surveys/consumer-payments/survey-diary-consumer-payment-choice/2025/2025-SDCPC-results-report.pdf)

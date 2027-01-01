@@ -81,7 +81,7 @@ Everything so far assumes the US layout, with a network in the middle. A domesti
 
 ![Online card payments in the US and in South Korea](/pay2-us-korea-en.svg)
 
-South Korea's big card companies issue the cards and also sign up the shops, so they're issuer and acquirer at once. With one company on both sides, there's no need for a network to join them. Online shops usually connect through a payment company known as a PG (payment gateway), and there may be [another firm called a **VAN**](https://docs.tosspayments.com/resources/glossary/card-payment) (value-added network) between the PG and the card company. In physical shops, it's also a VAN that carries the request from the card terminal to the card company and collects the sales records.
+South Korea's big card companies issue the cards and also sign up the shops, so they're issuer and acquirer at once. With one company on both sides, there's no need for a network to join them. If you know American Express from part 1, it's a similar idea. Online shops usually connect through a payment company known as a PG (payment gateway), and there may be [another firm called a **VAN**](https://docs.tosspayments.com/resources/glossary/card-payment) (value-added network) between the PG and the card company. In physical shops, it's also a VAN that carries the request from the card terminal to the card company and collects the sales records.
 
 People sometimes describe a VAN as a Korean Visa. Both pass on authorisation requests, but a VAN doesn't write rules for banks around the world or run a card brand. It installs terminals, relays messages and collects sales records, and it's [paid mainly by the card companies](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001148).
 
